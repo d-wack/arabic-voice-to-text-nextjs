@@ -1,0 +1,69 @@
+/**
+ * Package CSS - Main styles for arabic-voice-to-text-nextjs
+ * 
+ * This file is processed by Tailwind and distributed with the package.
+ */
+
+@import "tailwindcss";
+
+/* Custom font for Arabic text */
+@layer base {
+  .font-arabic {
+    font-family: 'Cairo', 'Arial', sans-serif;
+  }
+}
+
+/* Recording animations */
+@layer utilities {
+  .animate-pulse-slow {
+    animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+  
+  .animate-recording {
+    animation: recording 1.5s ease-in-out infinite;
+  }
+  
+  @keyframes recording {
+    0%, 100% {
+      transform: scale(1);
+      opacity: 1;
+    }
+    50% {
+      transform: scale(1.1);
+      opacity: 0.8;
+    }
+  }
+}
+
+/* Component specific styles */
+@layer components {
+  /* Recording button states */
+  .recording-button {
+    transition: all 0.3s ease-in-out;
+  }
+  
+  .recording-button:hover {
+    transform: scale(1.05);
+  }
+  
+  .recording-button:active {
+    transform: scale(0.95);
+  }
+  
+  /* Status indicator */
+  .status-indicator {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    border: 1px solid;
+  }
+  
+  /* Transcription display */
+  .transcription-text {
+    white-space: pre-wrap;
+    word-break: break-word;
+    line-height: 1.625;
+  }
+}

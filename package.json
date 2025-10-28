@@ -1,0 +1,92 @@
+{
+  "name": "@dwack1234/arabic-voice-to-text-nextjs",
+  "version": "1.0.0",
+  "description": "A full-featured Arabic voice-to-text component for Next.js and React applications with Egyptian Arabic STS API integration",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist",
+    "sounds",
+    "README.md",
+    "LICENSE"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.js"
+    },
+    "./styles": "./dist/styles.css",
+    "./sounds/*": "./sounds/*"
+  },
+  "keywords": [
+    "arabic",
+    "voice-to-text",
+    "speech-to-text",
+    "stt",
+    "asr",
+    "nextjs",
+    "react",
+    "typescript",
+    "egyptian-arabic",
+    "voice-recognition",
+    "audio-recording",
+    "transcription"
+  ],
+  "author": "d-wack",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/d-wack/arabic-voice-to-text-nextjs"
+  },
+  "bugs": {
+    "url": "https://github.com/d-wack/arabic-voice-to-text-nextjs/issues"
+  },
+  "homepage": "https://github.com/d-wack/arabic-voice-to-text-nextjs#readme",
+  "peerDependencies": {
+    "next": "^14.0.0 || ^15.0.0 || ^16.0.0",
+    "react": "^18.0.0 || ^19.0.0",
+    "react-dom": "^18.0.0 || ^19.0.0"
+  },
+  "peerDependenciesMeta": {
+    "next": {
+      "optional": true
+    }
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "build:package": "npm run build:ts && npm run build:css && npm run build:sounds",
+    "build:ts": "tsc --project tsconfig.build.json && tsc-alias -p tsconfig.build.json",
+    "build:css": "node scripts/build-css.js",
+    "build:sounds": "mkdir -p sounds && cp src/assets/sounds/*.ogg sounds/ 2>/dev/null || true",
+    "start": "next start",
+    "lint": "eslint",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "test:coverage": "jest --coverage",
+    "prepublishOnly": "npm run test && npm run build:package"
+  },
+  "dependencies": {
+    "react": "^18.0.0 || ^19.0.0",
+    "react-dom": "^18.0.0 || ^19.0.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.0",
+    "@testing-library/user-event": "^14.6.1",
+    "@types/jest": "^30.0.0",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.0.0",
+    "jest": "^30.2.0",
+    "jest-environment-jsdom": "^30.2.0",
+    "next": "16.0.0",
+    "tailwindcss": "^4",
+    "tsc-alias": "^1.8.16",
+    "typescript": "^5"
+  }
+}

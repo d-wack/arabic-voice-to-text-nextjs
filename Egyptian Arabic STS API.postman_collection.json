@@ -1,0 +1,432 @@
+{
+	"info": {
+		"_postman_id": "c429d418-caa3-4f0b-9dd1-c52a252bade4",
+		"name": "Egyptian Arabic STS API",
+		"description": "Complete API collection for Egyptian Arabic Speech-to-Text system\n\nFeatures:\n- Upload audio files for transcription\n- Support for WAV, MP3, FLAC, M4A, OGG formats\n- Multiple processing methods (pipeline/direct)\n- Transcription management and retrieval\n- System health monitoring\n\nServer: http://localhost:8002",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "19342863"
+	},
+	"item": [
+		{
+			"name": "System Status",
+			"item": [
+				{
+					"name": "Health Check",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Server is running\", function () {",
+									"    const response = pm.response.json();",
+									"    pm.expect(response.status).to.eql(\"running\");",
+									"});",
+									"",
+									"pm.test(\"Model is loaded\", function () {",
+									"    const response = pm.response.json();",
+									"    pm.expect(response.model_loaded).to.be.true;",
+									"});",
+									"",
+									"// Store server info in environment",
+									"const response = pm.response.json();",
+									"pm.environment.set(\"gpu_available\", response.gpu_available);",
+									"pm.environment.set(\"model_loaded\", response.model_loaded);"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								""
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Transcription",
+			"item": [
+				{
+					"name": "Transcribe Audio (Pipeline Method)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Transcription successful\", function () {",
+									"    pm.response.to.have.status(200);",
+									"    const response = pm.response.json();",
+									"    pm.expect(response.success).to.be.true;",
+									"    pm.expect(response.transcription_id).to.exist;",
+									"});",
+									"",
+									"// Store transcription ID for other requests",
+									"const response = pm.response.json();",
+									"if (response.transcription_id) {",
+									"    pm.environment.set(\"transcription_id\", response.transcription_id);",
+									"    pm.environment.set(\"transcribed_text\", response.text);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "audio_file",
+									"description": "Upload your Egyptian Arabic audio file here",
+									"type": "file",
+									"src": "/path/to/your/arabic_audio.wav"
+								},
+								{
+									"key": "method",
+									"value": "{{transcription_method}}",
+									"description": "pipeline or direct",
+									"type": "text"
+								},
+								{
+									"key": "chunk_length_s",
+									"value": "{{chunk_length}}",
+									"description": "Audio chunk size in seconds",
+									"type": "text"
+								},
+								{
+									"key": "batch_size",
+									"value": "{{batch_size}}",
+									"description": "Processing batch size",
+									"type": "text"
+								},
+								{
+									"key": "cleanup_after",
+									"value": "{{cleanup_time}}",
+									"description": "File cleanup time in seconds",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/transcribe",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"transcribe"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Transcribe Audio (Direct Method)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Transcription successful\", function () {",
+									"    pm.response.to.have.status(200);",
+									"    const response = pm.response.json();",
+									"    pm.expect(response.success).to.be.true;",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "audio_file",
+									"description": "Upload your Egyptian Arabic audio file here",
+									"type": "file",
+									"src": "/path/to/your/arabic_audio.wav"
+								},
+								{
+									"key": "method",
+									"value": "direct",
+									"description": "Direct processing method for advanced control",
+									"type": "text"
+								},
+								{
+									"key": "cleanup_after",
+									"value": "{{cleanup_time}}",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/transcribe",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"transcribe"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Transcription Management",
+			"item": [
+				{
+					"name": "Get Transcription by ID",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Transcription retrieved\", function () {",
+									"    pm.response.to.have.status(200);",
+									"    const response = pm.response.json();",
+									"    pm.expect(response.text).to.exist;",
+									"    pm.expect(response.language).to.eql(\"ar\");",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/transcription/{{transcription_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"transcription",
+								"{{transcription_id}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "List All Transcriptions",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Transcriptions listed\", function () {",
+									"    pm.response.to.have.status(200);",
+									"    const response = pm.response.json();",
+									"    pm.expect(response.transcriptions).to.exist;",
+									"    pm.expect(response.total).to.be.a('number');",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/transcriptions",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"transcriptions"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Transcription",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Transcription deleted\", function () {",
+									"    pm.response.to.have.status(200);",
+									"    const response = pm.response.json();",
+									"    pm.expect(response.success).to.be.true;",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/transcription/{{transcription_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"transcription",
+								"{{transcription_id}}"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "System Management",
+			"item": [
+				{
+					"name": "Manual Cleanup",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Cleanup successful\", function () {",
+									"    pm.response.to.have.status(200);",
+									"    const response = pm.response.json();",
+									"    pm.expect(response.success).to.be.true;",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/cleanup",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"cleanup"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Integration Tests",
+			"item": [
+				{
+					"name": "Complete Pipeline Test",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Pipeline test successful\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"// This request should be run after uploading test audio",
+									"const response = pm.response.json();",
+									"console.log(\"Transcription Results:\");",
+									"console.log(\"Text: \" + response.text);",
+									"console.log(\"Language: \" + response.language);",
+									"console.log(\"Dialect: \" + response.dialect);",
+									"console.log(\"Duration: \" + response.duration + \"s\");"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "audio_file",
+									"description": "Test audio file for pipeline validation",
+									"type": "file",
+									"src": "/path/to/your/test_audio.wav"
+								},
+								{
+									"key": "method",
+									"value": "pipeline",
+									"type": "text"
+								},
+								{
+									"key": "chunk_length_s",
+									"value": "30",
+									"type": "text"
+								},
+								{
+									"key": "batch_size",
+									"value": "8",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/transcribe",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"transcribe"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					"// Set default values if not already set",
+					"if (!pm.environment.get(\"base_url\")) {",
+					"    pm.environment.set(\"base_url\", \"http://localhost:8002\");",
+					"}",
+					"if (!pm.environment.get(\"transcription_method\")) {",
+					"    pm.environment.set(\"transcription_method\", \"pipeline\");",
+					"}",
+					"if (!pm.environment.get(\"chunk_length\")) {",
+					"    pm.environment.set(\"chunk_length\", \"30\");",
+					"}",
+					"if (!pm.environment.get(\"batch_size\")) {",
+					"    pm.environment.set(\"batch_size\", \"8\");",
+					"}",
+					"if (!pm.environment.get(\"cleanup_time\")) {",
+					"    pm.environment.set(\"cleanup_time\", \"3600\");",
+					"}"
+				]
+			}
+		}
+	]
+}

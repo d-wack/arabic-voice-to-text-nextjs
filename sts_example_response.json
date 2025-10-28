@@ -1,0 +1,11 @@
+{
+    "success": true,
+    "message": "Audio transcribed successfully",
+    "transcription_id": "20251027_211137_17-t17-officer.mp3_28ad81b6",
+    "text": " رحلة سعيدة إن شاء الله",
+    "language": "ar",
+    "dialect": "Egyptian Arabic",
+    "duration": 1.089705,
+    "method": "pipeline",
+    "chunks": []
+}
